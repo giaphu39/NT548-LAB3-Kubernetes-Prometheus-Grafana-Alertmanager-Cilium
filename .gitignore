@@ -1,0 +1,34 @@
+# Python & virtualenvs
+__pycache__/
+*.py[cod]
+.venv/
+
+# Local secrets & credentials
+.env
+*.local.yaml
+*.local.yml
+secrets/
+*.pem
+*.key
+
+# Local CLI tools
+.tools/
+
+# Screenshots, evidence & reports (keep only source code and docs)
+evidence/
+docs/BAO-CAO-LAB3.md
+docs/VALIDATION.md
+*.docx
+*.pdf
+~*.docx
+
+# Temp, logs & AI/IDE assistant artifacts
+*.log
+*.tmp
+*.bak
+scratch/
+.agent/
+.antigravity/
+.claude/
+.cursor/
+.vscode/

@@ -1,0 +1,42 @@
+# Copy to notification.local.yaml, replace sender/recipient/channel as needed.
+# Credentials must be created separately in Secret lab3-notify.
+apiVersion: monitoring.coreos.com/v1alpha1
+kind: AlertmanagerConfig
+metadata:
+  name: lab3-notifications
+  namespace: monitoring
+  labels:
+    release: lab3
+spec:
+  route:
+    receiver: lab3-slack-email
+    groupBy:
+      - alertname
+    groupWait: 10s
+    groupInterval: 30s
+    repeatInterval: 4h
+    matchers:
+      - name: lab
+        value: nt548-lab3
+        matchType: "="
+  receivers:
+    - name: lab3-slack-email
+      slackConfigs:
+        - apiURL:
+            name: lab3-notify
+            key: slack-webhook
+          channel: "#lab3-alerts"
+          sendResolved: true
+          title: '{{ .Status | toUpper }} - {{ .CommonLabels.alertname }}'
+          text: '{{ range .Alerts }}{{ .Annotations.summary }}: {{ .Annotations.description }}{{ end }}'
+      emailConfigs:
+        - to: recipient@example.com
+          from: sender@example.com
+          smarthost: smtp.gmail.com:587
+          authUsername: sender@example.com
+          authPassword:
+            name: lab3-notify
+            key: smtp-password
+          requireTLS: true
+          sendResolved: true
+

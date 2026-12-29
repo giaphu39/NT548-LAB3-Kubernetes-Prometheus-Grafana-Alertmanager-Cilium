@@ -1,0 +1,20 @@
+kubeProxyReplacement: true
+k8sServiceHost: lab3-control-plane
+k8sServicePort: 6443
+bpf:
+  tproxy: true
+operator:
+  replicas: 1
+ipam:
+  mode: kubernetes
+ingressController:
+  enabled: true
+  default: false
+  loadbalancerMode: shared
+  hostNetwork:
+    enabled: true
+    sharedListenerPort: 30443
+  service:
+    type: ClusterIP
+    externalTrafficPolicy: ""
+

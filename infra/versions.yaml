@@ -1,0 +1,7 @@
+kind: v0.27.0
+kubernetes: v1.32.2
+ciliumChart: 1.17.5
+certManagerChart: v1.17.2
+kubePrometheusStackChart: 69.8.2
+appImage: nt548/lab3-app:1.0
+

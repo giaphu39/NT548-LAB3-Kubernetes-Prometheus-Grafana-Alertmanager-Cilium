@@ -1,0 +1,59 @@
+# Câu 1: chart kube-prometheus-stack 69.8.2, release lab3.
+fullnameOverride: lab3-monitor
+defaultRules:
+  create: true
+  rules:
+    etcd: false
+kubeControllerManager:
+  enabled: false
+kubeScheduler:
+  enabled: false
+kubeEtcd:
+  enabled: false
+kubeProxy:
+  enabled: false
+prometheus:
+  enabled: true
+  prometheusSpec:
+    retention: 1d
+    scrapeInterval: 15s
+    evaluationInterval: 15s
+    serviceMonitorSelectorNilUsesHelmValues: false
+    serviceMonitorSelector:
+      matchLabels:
+        release: lab3
+    serviceMonitorNamespaceSelector: {}
+    ruleSelectorNilUsesHelmValues: false
+    ruleSelector:
+      matchLabels:
+        release: lab3
+    ruleNamespaceSelector: {}
+alertmanager:
+  enabled: true
+  alertmanagerSpec:
+    alertmanagerConfigSelector:
+      matchLabels:
+        release: lab3
+grafana:
+  enabled: true
+  fullnameOverride: lab3-grafana
+  adminPassword: ""
+  defaultDashboardsEnabled: false
+  sidecar:
+    dashboards:
+      enabled: true
+      label: grafana_dashboard
+      labelValue: "1"
+      searchNamespace: monitoring
+    datasources:
+      enabled: true
+      defaultDatasourceEnabled: true
+      uid: prometheus
+  persistence:
+    enabled: false
+nodeExporter:
+  enabled: true
+kubeStateMetrics:
+  enabled: true
+
+

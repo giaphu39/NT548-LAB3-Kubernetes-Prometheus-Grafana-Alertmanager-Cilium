@@ -1,0 +1,21 @@
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: lab3-gateway
+  namespace: monitoring
+  labels:
+    release: lab3
+spec:
+  namespaceSelector:
+    matchNames:
+      - lab3-app
+  selector:
+    matchLabels:
+      app: gateway
+  jobLabel: app
+  endpoints:
+    - port: http
+      path: /metrics
+      interval: 15s
+      scrapeTimeout: 5s
+

@@ -1,0 +1,47 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: lab3-custom-rules
+  namespace: monitoring
+  labels:
+    release: lab3
+spec:
+  groups:
+    - name: lab3.custom
+      rules:
+        - alert: Lab3GatewayUnavailable
+          expr: absent(up{namespace="lab3-app",service="gateway"} == 1)
+          for: 30s
+          labels:
+            severity: critical
+            lab: nt548-lab3
+            namespace: monitoring
+          annotations:
+            summary: Gateway is unavailable
+            description: No healthy gateway scrape target for 30 seconds in lab3-app.
+        - alert: Lab3GatewayHighErrorRate
+          expr: |
+            (
+              sum(rate(lab3_http_requests_total{namespace="lab3-app",service="gateway",status=~"5.."}[1m]))
+              / clamp_min(sum(rate(lab3_http_requests_total{namespace="lab3-app",service="gateway"}[1m])), 0.001)
+            ) > 0.25
+            and sum(rate(lab3_http_requests_total{namespace="lab3-app",service="gateway"}[1m])) > 0.1
+          for: 30s
+          labels:
+            severity: warning
+            lab: nt548-lab3
+            namespace: monitoring
+          annotations:
+            summary: Gateway HTTP 5xx ratio above 25%
+            description: Gateway has sustained high error ratio in the last minute.
+        - alert: Lab3NodeCPUHigh
+          expr: 1 - avg by (instance) (rate(node_cpu_seconds_total{mode="idle"}[2m])) > 0.80
+          for: 1m
+          labels:
+            severity: warning
+            lab: nt548-lab3
+            namespace: monitoring
+          annotations:
+            summary: Node CPU usage above 80%
+            description: Node non-idle CPU exceeds 80% for one minute.
+
